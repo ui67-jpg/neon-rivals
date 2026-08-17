@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="theme-color" content="#0a0f1f" />
+  <title>Neon Rivals</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <style>
+    :root{--bg:#070b18;--panel:#10182e;--panel2:#17213c;--text:#f4f7ff;--muted:#9cadcf;--cyan:#52e7ff;--pink:#ff62b6;--gold:#ffd35a;--good:#71f79f;--bad:#ff6b6b}
+    *{box-sizing:border-box} html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 0%,#15234c 0,#070b18 48%,#040610 100%);font-family:Inter,ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);touch-action:none}
+    button,input{font:inherit}.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px}.hidden{display:none!important}
+    .card{width:min(760px,100%);background:linear-gradient(180deg,rgba(18,28,54,.96),rgba(8,13,28,.96));border:1px solid rgba(125,175,255,.25);border-radius:26px;padding:28px;box-shadow:0 25px 80px rgba(0,0,0,.45),inset 0 1px rgba(255,255,255,.06)}
+    .logo{font-size:clamp(38px,8vw,76px);font-weight:950;letter-spacing:-.06em;line-height:.9;text-align:center;text-transform:uppercase;background:linear-gradient(90deg,var(--cyan),#fff,var(--pink));-webkit-background-clip:text;color:transparent;text-shadow:0 0 38px rgba(82,231,255,.18)}
+    .tag{text-align:center;color:var(--muted);margin:16px auto 24px;max-width:560px;line-height:1.45}.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 20px}.pill{background:#0b1329;border:1px solid rgba(255,255,255,.11);border-radius:999px;padding:8px 13px;color:#dfe7ff;font-weight:700}.pill b{color:var(--gold)}
+    .menu{display:grid;grid-template-columns:1fr 1fr;gap:14px}.btn{border:0;border-radius:18px;padding:17px 18px;font-weight:900;color:#06111b;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:transform .12s ease,filter .12s ease}.btn:active{transform:scale(.98)}.btn:hover{filter:brightness(1.06)}.primary{background:linear-gradient(135deg,var(--cyan),#8bf5ff)}.secondary{background:linear-gradient(135deg,var(--pink),#ff96d2)}.dark{background:#1a2542;color:#fff;border:1px solid rgba(255,255,255,.12)}.gold{background:linear-gradient(135deg,var(--gold),#ffad42)}.wide{grid-column:1/-1}.small{padding:11px 14px;border-radius:13px;font-size:14px}
+    .how{margin-top:18px;background:rgba(3,7,17,.45);border-radius:16px;padding:14px 16px;color:#b9c7e4;font-size:14px;line-height:1.5}.how strong{color:white}
+    #gameWrap{position:fixed;inset:0;background:#050815}.hud{position:absolute;z-index:5;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}.hudbox{background:rgba(5,10,25,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 11px;min-width:130px}.bar{height:8px;background:#202940;border-radius:99px;overflow:hidden;margin-top:5px}.bar>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#65f38b,#3bd9ff)}.enemy .bar>i{background:linear-gradient(90deg,#ffce58,#ff648f)}.name{font-size:12px;color:#aab7d3;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.score{font-weight:950;font-size:18px}.centerHud{text-align:center;background:rgba(5,10,25,.72);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 13px}.centerHud .round{font-size:12px;color:#aab7d3}.centerHud b{font-size:16px}
+    canvas{width:100%;height:100%;display:block}.crosshair{position:absolute;left:50%;top:50%;width:18px;height:18px;border:2px solid rgba(255,255,255,.7);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;display:none}
+    .touch{display:none;position:absolute;inset:0;z-index:6;pointer-events:none}.stick{position:absolute;left:26px;bottom:max(26px,env(safe-area-inset-bottom));width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);pointer-events:auto}.knob{position:absolute;left:38px;top:38px;width:44px;height:44px;border-radius:50%;background:rgba(82,231,255,.45);border:2px solid var(--cyan)}.fire{position:absolute;right:28px;bottom:max(32px,env(safe-area-inset-bottom));width:94px;height:94px;border-radius:50%;background:rgba(255,98,182,.25);border:2px solid var(--pink);color:white;font-size:18px;font-weight:950;pointer-events:auto}.aimHint{position:absolute;right:23px;bottom:138px;color:#aab7d3;font-size:12px;text-align:center;width:105px}
+    .modal{position:fixed;z-index:20;inset:0;background:rgba(2,4,12,.76);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}.modalCard{width:min(520px,100%);background:#10182e;border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:22px;box-shadow:0 30px 90px rgba(0,0,0,.55)}.modal h2{margin:0 0 8px;font-size:28px}.modal p{color:#adbbd8;line-height:1.45}.invite{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(255,255,255,.16);background:#070d1e;color:#e7edff;font-size:13px}.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1}.status{margin-top:12px;color:#9cadcf;font-size:13px;min-height:20px}.shopGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.shopItem{background:#0a1125;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:13px}.shopItem b{display:block}.shopItem small{color:#9cadcf;display:block;min-height:36px;margin:6px 0}.shopItem .btn{width:100%;padding:10px 8px}.reward{font-size:18px;color:var(--gold);font-weight:900}.resultWin{color:var(--good)}.resultLose{color:var(--bad)}
+    @media(max-width:650px){.card{padding:20px;border-radius:22px}.menu{grid-template-columns:1fr}.wide{grid-column:auto}.how{font-size:13px}.hudbox{min-width:100px;padding:7px 9px}.score{font-size:15px}.shopGrid{grid-template-columns:1fr}.touch{display:block}}
+  </style>
+</head>
+<body>
+  <div id="menu" class="screen">
+    <div class="card">
+      <div class="logo">Neon Rivals</div>
+      <div class="tag">Fast 1v1 arena battles. Easy to learn, hard enough to stay exciting. Win rounds, earn coins, level up, and upgrade your blaster.</div>
+      <div class="stats"><span class="pill">Level <b id="levelText">1</b></span><span class="pill">Coins <b id="coinsText">0</b></span><span class="pill">Blaster <b id="weaponText">Lv. 1</b></span></div>
+      <div class="menu">
+        <button class="btn primary" id="aiBtn">🤖 Battle AI</button>
+        <button class="btn secondary" id="multiBtn">👥 Multiplayer</button>
+        <button class="btn dark wide" id="resetBtn">Reset Progress</button>
+      </div>
+      <div class="how"><strong>Computer:</strong> WASD / arrow keys to move. Aim with your mouse and hold click to shoot.<br><strong>Phone:</strong> left thumb moves. Hold the FIRE button to auto-aim and shoot at your opponent.</div>
+    </div>
+  </div>
+
+  <div id="gameWrap" class="hidden">
+    <canvas id="game"></canvas>
+    <div class="hud">
+      <div class="hudbox"><div class="name">YOU · LV <span id="hudLevel">1</span></div><div class="score"><span id="myScore">0</span> wins</div><div class="bar"><i id="myHpBar"></i></div></div>
+      <div class="centerHud"><div class="round">ROUND</div><b id="roundText">1</b></div>
+      <div class="hudbox enemy"><div class="name" id="enemyName">AI · LV 1</div><div class="score"><span id="enemyScore">0</span> wins</div><div class="bar"><i id="enemyHpBar"></i></div></div>
+    </div>
+    <div class="touch"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><div class="aimHint">auto-aim</div><button class="fire" id="fireBtn">FIRE</button></div>
+  </div>
+
+  <div id="inviteModal" class="modal hidden">
+    <div class="modalCard">
+      <h2>Invite a friend</h2>
+      <p>Send this link in WeChat. When your friend taps it, they join your battle.</p>
+      <input id="inviteInput" class="invite" readonly />
+      <div class="row" style="margin-top:12px"><button class="btn primary small" id="copyBtn">Copy Invite Link</button><button class="btn secondary small" id="shareBtn">Share</button></div>
+      <div class="status" id="inviteStatus">Creating room…</div>
+      <button class="btn dark small" id="cancelInvite" style="width:100%;margin-top:8px">Cancel</button>
+    </div>
+  </div>
+
+  <div id="resultModal" class="modal hidden">
+    <div class="modalCard">
+      <h2 id="resultTitle">Round over!</h2>
+      <div id="rewardText" class="reward"></div>
+      <p id="resultDetail"></p>
+      <div class="shopGrid">
+        <div class="shopItem"><b>Damage +</b><small>Shots hit harder.</small><button class="btn gold small" data-upgrade="damage">Upgrade · <span></span>🪙</button></div>
+        <div class="shopItem"><b>Fire Rate +</b><small>Shoot more often.</small><button class="btn gold small" data-upgrade="rate">Upgrade · <span></span>🪙</button></div>
+        <div class="shopItem"><b>Bullet Speed +</b><small>Shots reach targets faster.</small><button class="btn gold small" data-upgrade="speed">Upgrade · <span></span>🪙</button></div>
+      </div>
+      <div class="row"><button class="btn primary" id="nextRoundBtn">Next Round</button><button class="btn dark" id="menuBtn">Main Menu</button></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+  <script>
+  (()=>{
+    const $=id=>document.getElementById(id); const canvas=$('game'),ctx=canvas.getContext('2d');
+    const menu=$('menu'),gameWrap=$('gameWrap'),inviteModal=$('inviteModal'),resultModal=$('resultModal');
+    let DPR=Math.min(devicePixelRatio||1,2), W=innerWidth,H=innerHeight, last=performance.now();
+    let mode='ai', running=false, round=1, myScore=0, enemyScore=0, peer=null, conn=null, isHost=false, remoteReady=false;
+    let mouse={x:W/2,y:H/2,down:false}, keys={}, touchMove={x:0,y:0}, touchFire=false;
+    let local=loadProgress();
+    let me={}, enemy={}, bullets=[], particles=[], walls=[];
+    let netSendAt=0, lastShot=0, aiLastShot=0, roundEnded=false;
+
+    function loadProgress(){try{return {...{level:1,coins:0,damage:1,rate:1,speed:1},...JSON.parse(localStorage.getItem('neon-rivals-progress')||'{}')}}catch{return {level:1,coins:0,damage:1,rate:1,speed:1}}}
+    function saveProgress(){localStorage.setItem('neon-rivals-progress',JSON.stringify(local)); updateMenuStats()}
+    function updateMenuStats(){$('levelText').textContent=local.level;$('coinsText').textContent=local.coins;$('weaponText').textContent='Lv. '+Math.max(local.damage,local.rate,local.speed)} updateMenuStats();
+    function resize(){W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0); buildWalls()} addEventListener('resize',resize); resize();
+    function buildWalls(){walls=[{x:W*.42,y:H*.24,w:W*.16,h:22},{x:W*.42,y:H*.72,w:W*.16,h:22},{x:W*.18,y:H*.46,w:22,h:H*.12},{x:W*.80,y:H*.42,w:22,h:H*.16}].filter(w=>w.x>70&&w.y>90)}
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)); const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+    function newPlayer(x,y,color,maxHp=100){return{x,y,vx:0,vy:0,r:18,color,hp:maxHp,maxHp,aim:0,shooting:false,flash:0}}
+    function resetRound(){roundEnded=false; bullets=[];particles=[]; lastShot=0;aiLastShot=0; me=newPlayer(W*.23,H*.54,'#52e7ff',100); const aiHp=100+Math.min(25,(local.level-1)*2); enemy=newPlayer(W*.77,H*.46,'#ff62b6',mode==='ai'?aiHp:100); updateHUD(); running=true; if(mode==='multi'&&conn?.open) send({t:'reset',me:pack(me),round,myScore,enemyScore});}
+    function startGame(which){mode=which; menu.classList.add('hidden');gameWrap.classList.remove('hidden');resultModal.classList.add('hidden');round=1;myScore=0;enemyScore=0;resetRound();$('hudLevel').textContent=local.level;$('enemyName').textContent=which==='ai'?`AI · LV ${local.level}`:'FRIEND';}
+    function updateHUD(){$('myScore').textContent=myScore;$('enemyScore').textContent=enemyScore;$('roundText').textContent=round;$('myHpBar').style.width=(100*me.hp/me.maxHp)+'%';$('enemyHpBar').style.width=(100*enemy.hp/enemy.maxHp)+'%'}
+    function circleRect(p,w){let nx=clamp(p.x,w.x,w.x+w.w),ny=clamp(p.y,w.y,w.y+w.h);return Math.hypot(p.x-nx,p.y-ny)<p.r}
+    function movePlayer(p,dx,dy,spd,dt){let len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;let ox=p.x,oy=p.y;p.x=clamp(p.x+dx*spd*dt,28,W-28);for(const w of walls)if(circleRect(p,w)){p.x=ox;break}p.y=clamp(p.y+dy*spd*dt,84,H-28);for(const w of walls)if(circleRect(p,w)){p.y=oy;break}}
+    function playerWeapon(){return{damage:16+(local.damage-1)*3,cooldown:430*Math.pow(.88,local.rate-1),speed:560+(local.speed-1)*55}}
+    function shoot(owner,p,aim,weapon,remote=false){const now=performance.now(); if(owner==='me'&&!remote){if(now-lastShot<weapon.cooldown)return;lastShot=now} if(owner==='enemy'&&mode==='ai'){if(now-aiLastShot<weapon.cooldown)return;aiLastShot=now} const bx=p.x+Math.cos(aim)*25,by=p.y+Math.sin(aim)*25;bullets.push({x:bx,y:by,vx:Math.cos(aim)*weapon.speed,vy:Math.sin(aim)*weapon.speed,r:5,life:1.7,owner,damage:weapon.damage,color:owner==='me'?'#9bf5ff':'#ff8bc8'}); p.flash=1; if(owner==='me'&&mode==='multi'&&!remote)send({t:'shot',x:bx/W,y:by/H,aim,weapon:{...weapon,speed:weapon.speed/Math.min(W,H)}});}
+    function update(dt){if(!running||roundEnded)return; let dx=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0)+touchMove.x,dy=(keys.s||keys.ArrowDown?1:0)-(keys.w||keys.ArrowUp?1:0)+touchMove.y; movePlayer(me,dx,dy,250,dt); me.aim=isTouch()?Math.atan2(enemy.y-me.y,enemy.x-me.x):Math.atan2(mouse.y-me.y,mouse.x-me.x); if(mouse.down||touchFire)shoot('me',me,me.aim,playerWeapon());
+      if(mode==='ai')updateAI(dt); else updateNet(dt);
+      for(let i=bullets.length-1;i>=0;i--){let b=bullets[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;let hitWall=walls.some(w=>b.x>w.x&&b.x<w.x+w.w&&b.y>w.y&&b.y<w.y+w.h);let target=b.owner==='me'?enemy:me;if(!hitWall&&b.life>0&&dist(b,target)<target.r+b.r){if(mode==='ai'||isHost||b.owner==='enemy'){target.hp=Math.max(0,target.hp-b.damage); burst(b.x,b.y,b.color); if(mode==='multi'&&isHost)send({t:'hp',myHp:me.hp,enemyHp:enemy.hp}); if(target.hp<=0)endRound(b.owner==='me');}bullets.splice(i,1)}else if(hitWall||b.life<=0||b.x<0||b.x>W||b.y<0||b.y>H)bullets.splice(i,1)}
+      for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;if(p.life<=0)particles.splice(i,1)}me.flash=Math.max(0,me.flash-dt*5);enemy.flash=Math.max(0,enemy.flash-dt*5);updateHUD();}
+    function updateAI(dt){let to=Math.atan2(me.y-enemy.y,me.x-enemy.x),d=dist(me,enemy),level=local.level;let strafe=Math.sin(performance.now()/650+level)*1.0;let dx=Math.cos(to)*(d>330?1:d<190?-1:0)+Math.cos(to+Math.PI/2)*strafe,dy=Math.sin(to)*(d>330?1:d<190?-1:0)+Math.sin(to+Math.PI/2)*strafe;movePlayer(enemy,dx,dy,185+Math.min(45,level*3),dt);let jitter=(Math.random()-.5)*Math.max(.02,.20-level*.012);enemy.aim=to+jitter;let aiWeapon={damage:13+Math.min(8,level*.6),cooldown:650-Math.min(230,level*14),speed:520+Math.min(100,level*5)};if(d<650&&Math.random()<dt*(1.2+Math.min(1.8,level*.08)))shoot('enemy',enemy,enemy.aim,aiWeapon)}
+    function updateNet(dt){if(!conn?.open)return; if(performance.now()-netSendAt>45){netSendAt=performance.now();send({t:'state',p:pack(me)})}}
+    function pack(p){return{x:p.x/W,y:p.y/H,hp:p.hp,maxHp:p.maxHp,aim:p.aim}}
+    function unpack(data,p){if(!data)return;p.x=data.x*W;p.y=data.y*H;p.hp=data.hp;p.maxHp=data.maxHp;p.aim=data.aim}
+    function burst(x,y,color){for(let i=0;i<10;i++){let a=Math.random()*Math.PI*2,s=70+Math.random()*140;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.35+Math.random()*.25,color})}}
+    function endRound(iWon){if(roundEnded)return;roundEnded=true;running=false;let coins=10+(iWon?15:0);local.coins+=coins;if(iWon){local.level++;myScore++}else enemyScore++;saveProgress(); if(mode==='multi'&&isHost)send({t:'end',hostWon:iWon}); showResult(iWon,coins)}
+    function showResult(win,coins){$('resultTitle').textContent=win?'Victory!':'Good fight!';$('resultTitle').className=win?'resultWin':'resultLose';$('rewardText').textContent=`+${coins} coins${win?' · +1 level':''}`;$('resultDetail').textContent=win?`You are now Level ${local.level}. Spend coins before the next battle.`:'You still earned coins. Upgrade and try again!';refreshShop();resultModal.classList.remove('hidden')}
+    function upgradeCost(k){return 25+local[k]*20} function refreshShop(){document.querySelectorAll('[data-upgrade]').forEach(b=>{let k=b.dataset.upgrade,c=upgradeCost(k);b.querySelector('span').textContent=c;b.disabled=local.coins<c;b.style.opacity=b.disabled?.5:1})}
+    document.querySelectorAll('[data-upgrade]').forEach(b=>b.onclick=()=>{let k=b.dataset.upgrade,c=upgradeCost(k);if(local.coins>=c){local.coins-=c;local[k]++;saveProgress();refreshShop()}})
+    $('nextRoundBtn').onclick=()=>{resultModal.classList.add('hidden');round++;resetRound()};$('menuBtn').onclick=quitToMenu;
+    function quitToMenu(){running=false;gameWrap.classList.add('hidden');resultModal.classList.add('hidden');inviteModal.classList.add('hidden');menu.classList.remove('hidden');if(conn)conn.close();if(peer)peer.destroy();conn=peer=null;history.replaceState({},'',location.pathname);updateMenuStats()}
+    $('aiBtn').onclick=()=>startGame('ai');
+    $('resetBtn').onclick=()=>{if(confirm('Reset your level, coins, and upgrades?')){local={level:1,coins:0,damage:1,rate:1,speed:1};saveProgress()}};
+
+    $('multiBtn').onclick=hostMultiplayer;$('cancelInvite').onclick=()=>{inviteModal.classList.add('hidden');if(peer)peer.destroy();peer=null};
+    async function hostMultiplayer(){inviteModal.classList.remove('hidden');$('inviteStatus').textContent='Creating room…';$('inviteInput').value=''; isHost=true; peer=new Peer(undefined,{debug:1}); peer.on('open',id=>{const url=new URL(location.href);url.search='';url.searchParams.set('room',id);$('inviteInput').value=url.toString();$('inviteStatus').textContent='Room ready — waiting for your friend.'}); peer.on('connection',c=>{if(conn?.open){c.close();return}conn=c;setupConn();}); peer.on('error',e=>{$('inviteStatus').textContent='Room error: '+e.type+'. Try again.'})}
+    function joinMultiplayer(hostId){menu.classList.add('hidden');inviteModal.classList.remove('hidden');$('inviteInput').value=location.href;$('inviteStatus').textContent='Joining friend…';$('copyBtn').classList.add('hidden');$('shareBtn').classList.add('hidden');$('cancelInvite').textContent='Back';isHost=false;peer=new Peer(undefined,{debug:1});peer.on('open',()=>{conn=peer.connect(hostId,{reliable:true});setupConn()});peer.on('error',e=>{$('inviteStatus').textContent='Could not join: '+e.type})}
+    function setupConn(){conn.on('open',()=>{$('inviteStatus').textContent='Connected! Starting battle…';setTimeout(()=>{inviteModal.classList.add('hidden');startGame('multi'); if(!isHost)send({t:'ready',level:local.level})},350)});conn.on('data',onNet);conn.on('close',()=>{if(!roundEnded&&mode==='multi'){running=false;alert('Your friend disconnected.');quitToMenu()}})}
+    function send(o){if(conn?.open)conn.send(o)}
+    function onNet(d){if(!d||!d.t)return;if(d.t==='state'){unpack(d.p,enemy)}else if(d.t==='shot'){let p={x:d.x*0+enemy.x,y:enemy.y}; {let sp=d.weapon.speed*Math.min(W,H);bullets.push({x:d.x*W,y:d.y*H,vx:Math.cos(d.aim)*sp,vy:Math.sin(d.aim)*sp,r:5,life:1.7,owner:'enemy',damage:d.weapon.damage,color:'#ff8bc8'})}}else if(d.t==='hp'){if(!isHost){me.hp=d.enemyHp;enemy.hp=d.myHp;if(me.hp<=0)remoteEnd(false);if(enemy.hp<=0)remoteEnd(true)}}else if(d.t==='end'){if(!isHost)remoteEnd(!d.hostWon)}else if(d.t==='reset'){if(!isHost){round=d.round;enemyScore=d.myScore;myScore=d.enemyScore;resetRound()}}}
+    function remoteEnd(iWon){if(roundEnded)return;roundEnded=true;running=false;let coins=10+(iWon?15:0);local.coins+=coins;if(iWon){local.level++;myScore++}else enemyScore++;saveProgress();showResult(iWon,coins)}
+    $('copyBtn').onclick=async()=>{let t=$('inviteInput').value;try{await navigator.clipboard.writeText(t);$('inviteStatus').textContent='Copied! Paste it into WeChat.'}catch{$('inviteInput').select();document.execCommand('copy');$('inviteStatus').textContent='Copied! Paste it into WeChat.'}};
+    $('shareBtn').onclick=async()=>{let url=$('inviteInput').value;if(navigator.share)try{await navigator.share({title:'Neon Rivals battle',text:'Battle me in Neon Rivals!',url})}catch{}else $('copyBtn').click()};
+
+    function draw(){ctx.clearRect(0,0,W,H);let g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.72);g.addColorStop(0,'#122247');g.addColorStop(1,'#050815');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(125,176,255,.07)';ctx.lineWidth=1;for(let x=0;x<W;x+=42){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=42){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+      ctx.fillStyle='#18233f';ctx.strokeStyle='rgba(123,192,255,.35)';ctx.lineWidth=2;for(const w of walls){ctx.fillRect(w.x,w.y,w.w,w.h);ctx.strokeRect(w.x+.5,w.y+.5,w.w-1,w.h-1)}
+      drawPlayer(enemy);drawPlayer(me);for(const b of bullets){ctx.beginPath();ctx.fillStyle=b.color;ctx.shadowBlur=16;ctx.shadowColor=b.color;ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}for(const p of particles){ctx.globalAlpha=Math.max(0,p.life*2);ctx.fillStyle=p.color;ctx.fillRect(p.x-2,p.y-2,4,4)}ctx.globalAlpha=1;
+    }
+    function drawPlayer(p){if(!p.x)return;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.aim);ctx.shadowBlur=p.flash?28:12;ctx.shadowColor=p.color;ctx.fillStyle=p.flash?'#fff':p.color;ctx.beginPath();ctx.arc(0,0,p.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e7efff';ctx.fillRect(8,-5,24,10);ctx.fillStyle='#11182a';ctx.beginPath();ctx.arc(0,0,7,0,Math.PI*2);ctx.fill();ctx.restore()}
+    function loop(t){let dt=Math.min(.033,(t-last)/1000);last=t;update(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+    addEventListener('keydown',e=>{keys[e.key]=true;keys[e.key.toLowerCase()]=true});addEventListener('keyup',e=>{keys[e.key]=false;keys[e.key.toLowerCase()]=false});canvas.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});canvas.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')mouse.down=true});addEventListener('pointerup',()=>mouse.down=false);
+    function isTouch(){return matchMedia('(max-width:650px)').matches||navigator.maxTouchPoints>0}
+    const stick=$('stick'),knob=$('knob');let stickId=null;stick.addEventListener('pointerdown',e=>{stickId=e.pointerId;stick.setPointerCapture(e.pointerId);moveStick(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===stickId)moveStick(e)});stick.addEventListener('pointerup',e=>{if(e.pointerId===stickId){stickId=null;touchMove={x:0,y:0};knob.style.transform='translate(0,0)'}});function moveStick(e){let r=stick.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),m=Math.hypot(x,y),max=38;if(m>max){x=x/m*max;y=y/m*max}touchMove={x:x/max,y:y/max};knob.style.transform=`translate(${x}px,${y}px)`}
+    $('fireBtn').addEventListener('pointerdown',e=>{touchFire=true;e.preventDefault()});$('fireBtn').addEventListener('pointerup',()=>touchFire=false);$('fireBtn').addEventListener('pointercancel',()=>touchFire=false);
+
+    const room=new URLSearchParams(location.search).get('room'); if(room)joinMultiplayer(room);
+  })();
+  </script>
+</body>
+</html>
